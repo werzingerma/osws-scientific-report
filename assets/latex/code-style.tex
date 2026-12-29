@@ -1,18 +1,13 @@
-% Code-Block Formatierung fuer Zeilenumbruch in PDF
+% Code-Block Formatierung fuer Zeilenumbruch
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,breaksymbol={},breakanywheresymbolpre={},commandchars=\\\{\},fontsize=\scriptsize}
 
-% Verbatim-Output auch umbrechen (fuer Pandas DataFrames etc.)
+% Verbatim-Output umbrechen
 \usepackage{fancyvrb}
 \fvset{breaklines=true,breakanywhere=true,fontsize=\scriptsize}
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\scriptsize}
 
-% Tabellen mit kleiner Schrift
+% Tabellen mit sehr kleiner Schrift
 \usepackage{etoolbox}
-\AtBeginEnvironment{longtable}{\scriptsize}
-\AtBeginEnvironment{tabular}{\scriptsize}
-
-% Tabellenspalten automatisch umbrechen
-\usepackage{tabularx}
-\usepackage{ltablex}
-\keepXColumns
+\AtBeginEnvironment{longtable}{\tiny}
+\AtBeginEnvironment{tabular}{\tiny}

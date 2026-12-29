@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Extract title from Jupyter notebook YAML header."""
+
 import json
 import sys
+
 
 def extract_title(notebook_path, fallback):
     """Extract title from notebook's raw YAML cell."""
     try:
-        with open(notebook_path) as f:
+        with open(notebook_path, encoding="utf-8") as f:
             nb = json.load(f)
         for cell in nb.get("cells", []):
             if cell.get("cell_type") == "raw":
@@ -18,8 +20,9 @@ def extract_title(notebook_path, fallback):
                         title = line.split(":", 1)[1].strip().strip('"').strip("'")
                         return title
         return fallback
-    except Exception:
+    except (OSError, ValueError):
         return fallback
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
