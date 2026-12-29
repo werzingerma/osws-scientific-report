@@ -53,10 +53,9 @@ def package_tex(notebook, downloads):
             )
 
 
-def render_notebook(root, notebook):
+def render_notebook(root, notebook, exports):
     name = notebook.stem
     downloads = root / "downloads"
-    exports = root / "_exports"
     require(not notebook.with_suffix(".tex").exists(), f"Stale TeX output for {name}")
     # Quarto may produce redirects alongside the exports. Publish only requested files.
     for fmt, options in [
@@ -157,8 +156,11 @@ def build(root):
     notebooks = sorted((root / "notebooks").glob("*.ipynb"))
     require(notebooks, "No notebooks found in notebooks/")
     (root / "downloads").mkdir()
-    for notebook in notebooks:
-        render_notebook(root, notebook)
+    # Quarto copies project resources into each export directory. Remove those
+    # intermediate copies before the website discovers resources recursively.
+    with tempfile.TemporaryDirectory(dir=root, prefix="_exports-") as exports:
+        for notebook in notebooks:
+            render_notebook(root, notebook, Path(exports))
     write_table(root, notebooks)
     render(root)
     verify_site(root, notebooks)

@@ -45,6 +45,7 @@ class ReportBuildTests(unittest.TestCase):
         if fmt == self.fail:
             raise subprocess.CalledProcessError(1, cmd)
         if fmt == "html":
+            self.assertFalse(list(cwd.glob("_exports*")))
             shutil.copytree(self.downloads, self.site / "downloads")
             (self.site / "notebooks").mkdir()
             (self.site / "notebooks/demo.html").write_text("Report")
