@@ -30,6 +30,8 @@ jobs:
         with:
           version: '1.8.25'
       - name: Install TinyTeX
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: quarto install tinytex --no-prompt
       - name: Build reports and verify download links
         run: python scripts/build_reports.py
