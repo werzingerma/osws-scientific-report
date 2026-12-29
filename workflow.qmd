@@ -62,7 +62,7 @@ git push
 
 ### 3. GitHub Action (automatisch)
 
-Sobald der Push bei GitHub ankommt, startet automatisch ein Workflow:
+Der Workflow startet bei einem Push auf `main` und bei Pull Requests gegen `main`. Bei Pull Requests endet er nach den Tests und dem vollständigen Website-Build.
 
 **Was dabei passiert:**
 
@@ -77,7 +77,7 @@ Du musst hier **nichts tun** - alles läuft automatisch.
 
 ### 4. Quarto baut Website + Downloads
 
-Auf dem GitHub-Server wird die komplette Website und alle Downloads generiert:
+Quarto verwendet die im Notebook gespeicherten Ausgaben. Führe die Zellen vor dem Commit aus und speichere das Notebook.
 
 **Was dabei passiert:**
 
@@ -85,14 +85,15 @@ Auf dem GitHub-Server wird die komplette Website und alle Downloads generiert:
 - **PDF-Dateien** werden mit TinyTeX erstellt
 - **LaTeX-Dateien** (.tex) werden generiert
 - **Word-Dateien** (.docx) werden erstellt
-- Die **Downloads-Tabelle** wird automatisch aktualisiert
+- Das **LaTeX-Archiv** enthält `main.tex` und die referenzierten Abbildungen
+- Der Workflow erstellt die **Downloads-Tabelle** und prüft die Links und Dateien in der fertigen Website
 - Navigation und Styles werden angewendet
 
 ---
 
 ### 5. GitHub Pages Deployment
 
-Die fertige Website wird automatisch veröffentlicht:
+Nur erfolgreiche Builds auf `main` werden veröffentlicht. Fehlt ein Export, eine Abbildung oder ein Download-Link, bricht der Build ab. Die bisherige Website bleibt online.
 
 **Was dabei passiert:**
 

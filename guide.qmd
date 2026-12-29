@@ -187,13 +187,13 @@ Das war's! **Kein lokales Rendern nötig.**
 
 #### Was dann passiert
 
-Nach dem Push läuft automatisch (ca. 3-5 Minuten):
+Nach einem Push auf `main` führt GitHub Actions diese Schritte aus.
 
-1. **GitHub Action** wird gestartet
-2. **Quarto rendert** die Website (HTML)
-3. **PDF, LaTeX, Word** werden automatisch generiert
-4. **Downloads-Seite** wird aktualisiert
-5. **GitHub Pages** wird deployed
+1. Die Tests für den Build laufen.
+2. Quarto erstellt PDF, LaTeX und Word aus den gespeicherten Notebook-Ausgaben.
+3. Das Build-Skript verpackt den LaTeX-Quelltext mit seinen Abbildungen.
+4. Quarto rendert die Website mit der aktualisierten Downloads-Tabelle.
+5. Sind alle Berichte, Dateien und Links geprüft, veröffentlicht der Workflow die Website auf GitHub Pages.
 
 ---
 

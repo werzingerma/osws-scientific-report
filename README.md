@@ -35,7 +35,20 @@ git commit -m "Add: New report"
 git push
 ```
 
-GitHub Actions automatically generates all formats (HTML, PDF, LaTeX, Word) and deploys the website.
+Save the notebook with its outputs before pushing. The build uses `--no-execute` and does not rerun notebook cells. Pull requests to `main` run the tests and the complete build. Only successful builds on `main` can publish to [GitHub Pages](https://werzingerma.github.io/osws-scientific-report/).
+
+## Verify reports locally
+
+The tests use only the Python standard library. The full build also needs Quarto 1.8.25, TinyTeX and the notebook environment from Quick Start. In that environment, run the following commands with Python 3.11.
+
+```bash
+python -m unittest discover -s tests -v
+python -m pip install pyyaml jupyter-cache
+quarto install tinytex --no-prompt  # once, if not already installed
+python scripts/build_reports.py --output _site
+```
+
+Use a new output directory for each build. The script renders in a temporary directory, checks PDF boundaries, the Word document XML and the LaTeX source with its figures, then renders the site. It checks each HTML report, resolves download links relative to the project and compares the published files with the exports. An error stops the build before the site is uploaded. These checks cover packaging and links, not the scientific results.
 
 ## Project Structure
 
@@ -48,7 +61,7 @@ osws-scientific-report/
 │   ├── csl/           # Citation Styles
 │   ├── latex/         # LaTeX Templates
 │   └── images/        # Logos and Graphics
-├── downloads/          # PDF/LaTeX/Word Downloads
+├── _site/downloads/    # Verified exports in the default build output
 ├── scripts/           # Helper Scripts
 ├── _quarto-profiles/  # Journal-specific Formats
 ├── .github/workflows/ # GitHub Actions
